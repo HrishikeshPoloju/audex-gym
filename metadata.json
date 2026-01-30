@@ -1,0 +1,7 @@
+{
+  "name": "IronCore Gym - High-End Fitness & Strength",
+  "description": "A conversion-focused professional website for IronCore Gym, featuring membership plans, training programs, and lead generation tools.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
