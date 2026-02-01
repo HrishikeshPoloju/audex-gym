@@ -10,9 +10,10 @@ interface VoiceAssistantProps {
 interface BookingData {
   firstName: string;
   goal: string;
-  experience: string;
   day: string;
   time: string;
+  email: string;
+  phone: string;
 }
 
 function encode(bytes: Uint8Array) {
@@ -150,11 +151,12 @@ const VoiceAssistant: React.FC<VoiceAssistantProps> = ({ onClose }) => {
           properties: {
             firstName: { type: Type.STRING },
             goal: { type: Type.STRING },
-            experience: { type: Type.STRING },
             day: { type: Type.STRING },
             time: { type: Type.STRING },
+            email: { type: Type.STRING },
+            phone: { type: Type.STRING },
           },
-          required: ['firstName', 'goal', 'experience', 'day', 'time']
+          required: ['firstName', 'goal', 'day', 'time', 'email', 'phone']
         }
       };
 
@@ -270,7 +272,7 @@ const VoiceAssistant: React.FC<VoiceAssistantProps> = ({ onClose }) => {
 
             IMMEDIATE ACTION:
             When the session starts, you must speak FIRST.
-            Say EXACTLY: "Hi! IronCore Gym here. I can help with pricing, services, or booking a session. What do you need?"
+            Say EXACTLY: "Hi! IronCore Gym here. I can help with pricing, services, or booking a session. What language you are comfortable with?"
             Do not wait for the user to say hello. Speak immediately.
 
             BEHAVIOR RULES:
@@ -283,12 +285,13 @@ const VoiceAssistant: React.FC<VoiceAssistantProps> = ({ onClose }) => {
             LEAD CAPTURE FLOW:
             1. Ask for First Name.
             2. Ask for Main Fitness Goal.
-            3. Ask for Experience Level (Beginner/Experienced).
-            4. Ask for Preferred Visit Day.
-            5. Ask for Time Preference (Morning/Evening).
+            3. Ask for Preferred Visit Day.
+            4. Ask for Time Preference (Morning/Evening).
+            5. Ask for Email Address.
+            6. Ask for Phone Number.
 
             COMPLETION & CONFIRMATION:
-            Once you have all 5 pieces of information:
+            Once you have all 6 pieces of information:
             1. Call the "showConfirmation" tool.
             2. Say: "Please review your details on the screen. If everything looks correct, click Confirm to submit your request."
 
@@ -426,8 +429,8 @@ const VoiceAssistant: React.FC<VoiceAssistantProps> = ({ onClose }) => {
           {status === 'connecting' && (
             <div className="animate-pulse text-center">
               <Loader2 className="w-16 h-16 text-red-600 animate-spin mb-6 mx-auto" />
-              <h3 className="text-2xl font-black text-white tracking-tight uppercase">Initializing Audio Stream...</h3>
-              <p className="text-gray-500 text-xs mt-2 uppercase tracking-widest">Validating WebSocket Protocol</p>
+              <h3 className="text-2xl font-black text-white tracking-tight uppercase">connecting...</h3>
+              <p className="text-gray-500 text-xs mt-2 uppercase tracking-widest">just a minute...</p>
             </div>
           )}
 
@@ -452,7 +455,7 @@ const VoiceAssistant: React.FC<VoiceAssistantProps> = ({ onClose }) => {
 
               <div className="w-full bg-white/5 p-6 rounded-2xl border border-white/10 flex items-center justify-center">
                 <p className="text-gray-400 font-medium italic">
-                  Instant response mode active. Try saying "Hello" or "I need to change something".
+                  Instant response mode active. Try saying "Hello" or "stop/pause for 2-3 sec after you speak".
                 </p>
               </div>
             </div>
@@ -477,9 +480,10 @@ const VoiceAssistant: React.FC<VoiceAssistantProps> = ({ onClose }) => {
                       {[
                         { key: 'firstName', label: 'Name' },
                         { key: 'goal', label: 'Goal' },
-                        { key: 'experience', label: 'Level' },
                         { key: 'day', label: 'Visit Day' },
                         { key: 'time', label: 'Time Preference' },
+                        { key: 'email', label: 'Email' },
+                        { key: 'phone', label: 'Phone' },
                       ].map((field) => (
                         <div key={field.key} className="space-y-1">
                           <label className="text-xs font-bold text-gray-500 uppercase tracking-widest">{field.label}</label>
@@ -497,9 +501,10 @@ const VoiceAssistant: React.FC<VoiceAssistantProps> = ({ onClose }) => {
                       {[
                         { label: 'Name', value: bookingData.firstName },
                         { label: 'Goal', value: bookingData.goal },
-                        { label: 'Level', value: bookingData.experience },
                         { label: 'Visit Day', value: bookingData.day },
                         { label: 'Time Preference', value: bookingData.time },
+                        { label: 'Email', value: bookingData.email },
+                        { label: 'Phone', value: bookingData.phone },
                       ].map((item, i) => (
                         <div key={i} className="flex justify-between items-center py-4 border-b border-white/5 last:border-0">
                           <span className="text-gray-500 text-sm font-bold uppercase tracking-widest">{item.label}</span>
